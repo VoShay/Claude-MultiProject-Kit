@@ -1,0 +1,8 @@
+{
+  "name": "multiproject-kit",
+  "description": "Skills, guides, and templates for running multiple projects out of one unified system.",
+  "owner": { "name": "VoShay" },
+  "plugins": [
+    { "name": "core", "source": "./plugin", "description": "Shared skills for running a project over many sessions" }
+  ]
+}
