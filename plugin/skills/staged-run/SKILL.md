@@ -53,6 +53,8 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 
 A session costs tens of thousands of tokens before any work: put small jobs together. Split one that would pass the size limit.
 
+In a run across several projects, each session follows the `CLAUDE.md` of the project it changes, and each repository gets its own branch, worktree and merge.
+
 ## 2. `plan <run>`
 
 The steps are in `mode-plan.md`.

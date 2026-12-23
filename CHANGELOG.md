@@ -2,6 +2,12 @@
 
 The number is the `version` in `plugin/.claude-plugin/plugin.json`.
 
+## 0.10.1
+
+- **`/core:staged-run`:** a staging session that takes over first asks the old one what it has in hand. In a run across several projects, each session follows the `CLAUDE.md` of the project it changes.
+- **The trials guide** has three lessons on testing with agents: a clean start for a blind test, the full model name, and how far two equal versions can differ.
+- `/core:convert-to-rules` is unchanged. Its text, mended after its first test, was tested again on four texts and kept about as much as before (72% of the points against 73%).
+
 ## 0.10.0
 
 - **New: `/core:convert-to-rules`.** It turns a report, notes or a run of corrections into proposed rules. In its test it kept more of what a text says than a plain request did; agents that then worked by the rules did about equally well with both. Its text was mended after the test and not tested again.

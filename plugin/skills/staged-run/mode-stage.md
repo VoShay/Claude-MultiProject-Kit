@@ -4,7 +4,7 @@
 
 Give the titles below only where the app lets a session set them.
 
-**If `log.md` says the run is open, this is a takeover.** Do step 1 below. Start nothing, whatever the opening message says: the sessions in `log.md` exist, and you tell the user so. A part with no session there was never started: name it to the user, and start it only when they then ask. Title this session "<run>: staging <n> (active)" and the last one "<run>: staging <n-1> (closed)". Log this session's number and id, send the id to every unfinished session, set your own hourly timer, and one for each go that waits for the pace (the timers in the log were the last session's and no longer run), commit, and go to section 4. The takeover counts as an hourly look.
+**If `log.md` says the run is open, this is a takeover.** Do step 1 below. At a takeover, read the old staging session's last messages and ask it what it has in hand. Leave what it has begun to it until it answers. Start nothing, whatever the opening message says: the sessions in `log.md` exist, and you tell the user so. A part with no session there was never started: name it to the user, and start it only when they then ask. Title this session "<run>: staging <n> (active)" and the last one "<run>: staging <n-1> (closed)". Log this session's number and id, send the id to every unfinished session, set your own hourly timer, and one for each go that waits for the pace (the timers in the log were the last session's and no longer run), commit, and go to section 4. The takeover counts as an hourly look.
 
 Otherwise, in this order. Nothing runs in the background before step 6.
 

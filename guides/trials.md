@@ -366,8 +366,13 @@ Rejected trials get a full entry with the reason. They are what stops the next s
 - Ask for anything that failed or was skipped, and why.
 - The subagent doesn't commit. The main session reads the change and the raw output, then decides.
 - One heavy job at a time, whoever runs it.
+- **A blind test needs a clean start.** Run `claude -p --safe-mode --strict-mcp-config --setting-sources ""` in a folder of its own. It starts without `CLAUDE.md`, memory, skills, hooks or connectors, and its file tools can't leave that folder. It is still told the account's email address and the folder's name, so the name must not give the test away.
+- **Give the full model name,** such as `claude-sonnet-5-6`. The short name can lead to different versions within one test.
+- **Two equal versions rarely score the same.** Before you believe a small lead, run each version more than once and look at how far two runs of the same version differ.
 
 **Seen here:** a report can overturn the plan. In one trial the idea's own premise turned out to be wrong. [R T04] When the user paused another part-way, the work was committed as unfinished and marked "not yet checked", and its changes were read before anything was built on them. [R S2]
+
+Three cases from another project's trials, December 2026, with Claude Code 2.1.354. In the clean start one run tried an answer key, a rules file and a parent folder, and was refused three times. The short name `sonnet` gave two runs Sonnet 5.5 and two runs started 44 seconds later 5.6. Two conversions of one text by the same skill differed by up to 15 points of 100. By calculation, with one run a version on 12 files with four faults each, two equal versions differ by 10 points or more in about a quarter of cases.
 
 **Costs:** each subagent starts from nothing and has to read the rules first. Five quick tweaks here were tested directly instead. [R T06 to T10]
 

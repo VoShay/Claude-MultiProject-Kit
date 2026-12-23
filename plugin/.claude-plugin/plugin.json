@@ -1,6 +1,6 @@
 {
   "name": "core",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Shared skills for running a project over many sessions",
   "author": { "name": "VoShay" },
   "license": "MIT"
