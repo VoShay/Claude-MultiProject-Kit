@@ -16,7 +16,7 @@ If `.claude/skill-notes/staged-run.md` exists in this project, read it now. Then
 
 ## Reporting
 
-**Message the staging session at four moments only:** what your first batch cost, if you are the first part; `done`; `needs the user`; `stopped partway`, with the reason. Five lines at most: the result, the path, what was not checked. Don't send unfinished findings as results. Everything else goes in "Where it stands" in `results.md`, committed after each batch: what is done, what is left, the next step, any timer you wait for, and how to rebuild what is in scratch.
+**Message the staging session at these moments only:** that the user has answered, if you opened by asking; what your first batch cost, if you are the first part; `done`; `needs the user`; `stopped partway`, with the reason. Five lines at most: the result, the path, what was not checked. Don't send unfinished findings as results. Everything else goes in "Where it stands" in `results.md`, committed after each batch: what is done, what is left, the next step, any timer you wait for, and how to rebuild what is in scratch.
 
 **Before `done`,** look back over this chat for anything the user said, anything you told them, and anything you learned that no file holds. Write it in `results.md`, the user's words exactly. Then add the last line, `Closed: <part>, done`, commit, and send the message. If the user types here after that, do it again.
 

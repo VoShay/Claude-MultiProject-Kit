@@ -4,7 +4,8 @@
 
 1. Names of files that lead nowhere, or only to another place than the text says.
 2. Script options named in the text that the script's own source doesn't hold.
-3. Lines with an absolute word, for step 4 of the checkup.
+3. Path patterns of the target, and of the project's rules files, that match no file: such a rule never loads.
+4. Lines with an absolute word, for step 4 of the checkup.
 Reads only. Without --tree it lists the project's files itself.
 """
 import argparse, collections, os, re, sys
@@ -33,6 +34,39 @@ def names(line):
         else:
             out += re.findall(r'(?:[\w.~:-]+[/\\])*[\w.-]+\.' + EXT + r'\b', whole)
     return out
+
+def patterns(lines):
+    """The patterns under `paths:` in a file's front matter, with their line numbers."""
+    if not lines or lines[0].strip() != '---': return []
+    out, inside = [], False
+    for n, line in enumerate(lines[1:], 2):
+        if line.strip() == '---': return out
+        m = re.match(r'paths:\s*(.*)$', line)
+        if m: inside, text = True, m.group(1)
+        elif inside and re.match(r'\s*-\s', line): text = re.sub(r'^\s*-\s+', '', line)
+        elif inside and re.match(r'\S', line): inside = False; continue
+        else: continue
+        text = re.sub(r'\s+#.*$', '', text).strip()
+        if text.startswith('[') and text.endswith(']'): text = text[1:-1]
+        # a comma parts two patterns, but not inside {a,b}
+        out += [(n, x.strip().strip('"\'')) for x in re.split(r',(?![^{]*\})', text) if x.strip().strip('"\'')]
+    return []                                       # no end of the front matter: there is none
+
+def as_regex(pattern):
+    out, i, deep = '', 0, 0
+    p = re.sub(r'^\./', '', pattern.replace('\\', '/'))
+    while i < len(p):
+        c = p[i]
+        if p.startswith('**/', i): out += '(?:.*/)?'; i += 3; continue
+        if p.startswith('**', i): out += '.*'; i += 2; continue
+        if c == '*': out += '[^/]*'
+        elif c == '?': out += '[^/]'
+        elif c == '{' and '}' in p[i:]: out += '(?:'; deep += 1
+        elif c == '}' and deep: out += ')'; deep -= 1
+        elif c == ',' and deep: out += '|'
+        else: out += re.escape(c)
+        i += 1
+    return re.compile(out, re.I)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -110,6 +144,18 @@ def main():
                     if not f.exists(): print(f'  line {n}: {script} {opt}: script not readable here'); found = True
                     elif opt not in f.read_text(encoding='utf-8', errors='replace'):
                         print(f'  line {n}: {p} has no "{opt}"'); found = True
+    if not found: print('  none')
+
+    print('\n## Path patterns that match no file (a folder left out of --tree looks the same)')
+    found, rules = False, {target: lines}
+    for p in tree:
+        if re.match(r'\.claude/rules/.*\.md$', p, re.I) and (root / p).exists():
+            rules.setdefault((root / p).resolve(), (root / p).read_text(encoding='utf-8-sig', errors='replace').splitlines())
+    for f, text in rules.items():
+        for n, pattern in patterns(text):
+            r = as_regex(pattern)
+            if not any(r.fullmatch(p) for p in tree):
+                print(f'  {f.name}, line {n}: {pattern}'); found = True
     if not found: print('  none')
 
     print('\n## Lines with an absolute word: does anything rely on an exception?')

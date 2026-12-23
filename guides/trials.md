@@ -343,7 +343,7 @@ Rejected trials get a full entry with the reason. They are what stops the next s
 | Which tests to run, inside the limits | What the results are *for*, when a trial raises that question |
 
 - Bring each ruling with its numbers, the cost of each choice, and a recommendation.
-- Record it in the user's words with the date, in the file it governs.
+- Record it in the user's words with the date, in the project's decisions log or in a record beside the file it governs (`<file>-history.md`). The file itself gets the rule and its reason.
 - A departure from a ruling, even a sensible one, is listed for the user to confirm.
 
 **Seen here:** a trial meant to fix an oversight put heavy, slow items at the top of a table meant for fast ones. It worked as written. Whether those items *belonged* there was a question about the purpose of the table, so it went to the user. [R T33]

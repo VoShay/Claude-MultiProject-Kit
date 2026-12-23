@@ -2,6 +2,8 @@
 
 Skills, guides, and templates for running multiple projects out of one unified system. It is made for [Claude Code](https://code.claude.com/docs/en/overview): one set of rules and skills that all your projects share, what carries over from one session to the next, how a large piece of work is planned and reviewed, and how to check that Claude's instructions can be followed.
 
+**Want the whole of it at a glance?** [The system on one page](guides/system-map.md) says in a sentence what each part does.
+
 It is for people who keep coming back to the same folder, whether it holds code, a course, research or a set of documents. You don't have to be a programmer.
 
 **An example.** Your `CLAUDE.md` has a few rules for handing over; [the rules template](templates/project/shared-rules.template.md) holds a set. You stop for the day and type `/core:session-handoff`. Claude writes one page that holds the next step and where that work stands, and puts every other open thread on a list. Tomorrow you open a new session, type "continue", and it reads that page and the one file it names.
@@ -43,7 +45,8 @@ No `CLAUDE.md` yet? Start with [the setup guide](guides/project-setup.md), "Pick
 |---|---|
 | `/core:session-handoff` | Close a session and open the next one. It follows the handoff rules in your own instructions; [the rules template](templates/project/shared-rules.template.md) has a set |
 | `/core:next-session-prompt` | Write the opening message for the next session |
-| `/core:audit-instructions` | Check a `CLAUDE.md`, a skill or a process page for what an agent would get wrong |
+| `/core:audit-instructions` | Check a `CLAUDE.md`, a skill or a process page for what an agent would get wrong, or draft a lighter version of a long one |
+| `/core:convert-to-rules` | Turn a report, notes or a run of corrections into rules, without losing their conditions |
 | `/core:design-interview` | Narrow one open decision, a question at a time |
 | `/core:make-plan` | Plan a piece of work: an interview, then a specification and a first review |
 | `/core:review-plan`, `/core:update-plan` | Review that specification again, and apply the findings |
@@ -61,7 +64,7 @@ The short names work too, such as `/make-plan`, unless your project has a skill 
 
 [Templates](templates/README.md) are what the guides tell you to copy. The guides and templates aren't part of the installed plugin: read them here, or in the folder you downloaded.
 
-**Your own rules win.** To change how a skill works in one project, write a file `.claude/skill-notes/<skill>.md` there; the six planning skills share one, `plan-skills.md`. `session-handoff` and `audit-instructions` follow the project's `CLAUDE.md` instead.
+**Your own rules win.** To change how a skill works in one project, write a file `.claude/skill-notes/<skill>.md` there; the six planning skills share one, `plan-skills.md`. `session-handoff` follows the project's `CLAUDE.md` instead.
 
 ## What it touches
 
@@ -75,7 +78,7 @@ The short names work too, such as `/make-plan`, unless your project has a skill 
 
 - It doesn't make Claude right. The skills ask for sources and checks, and you still have to look.
 - It doesn't replace your judgment: what the files don't settle comes back to you as a question. That is more questions than you may be used to.
-- It isn't cheap. The skills' descriptions add about 1,200 tokens to every session (Claude Code's own estimate, December 2026). A plan with its reviews takes several sessions, and a staged run can use a large part of a week's limit. For one small task, just ask Claude.
+- It isn't cheap. The skills' descriptions add roughly 1,100 to 1,500 tokens to every session (Claude Code's own estimates, December 2026). A plan with its reviews takes several sessions, and a staged run can use a large part of a week's limit. For one small task, just ask Claude.
 - **It was made and used on one Windows PC,** with Claude Code 2.1.354 in December 2026. Nobody has tried it on a Mac, on Linux or in the claude.ai chat. The scripts are called with `python`. A Mac usually has only `python3`: tell Claude to use that. On Windows, try `py`.
 - Much of the evidence in the guides is one person's, often a single case. Each line says which kind it is. Codes in brackets point to records that aren't published.
 

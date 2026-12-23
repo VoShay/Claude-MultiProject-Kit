@@ -1,0 +1,2 @@
+# Git for Windows would give the script Windows line ends.
+*.sh text eol=lf

@@ -329,6 +329,7 @@ The handoff says what is next, never what was done. Before closing, file anythin
 | A multi-step procedure used sometimes | A skill |
 | Information to look up | A reference file, with a pointer |
 | A check with a yes-or-no answer | A script |
+| Checks on each finished piece | A checklist that goes out with the piece |
 | Something that must happen every time | A hook ([6.1](#61-hooks-and-deny-rules)) |
 
 Make the skill the third time you explain the same procedure. Both Anthropic's documentation and our own rule use that trigger. The first time may be a one-off.
@@ -349,8 +350,8 @@ Make the skill the third time you explain the same procedure. Both Anthropic's d
 
 **Typical use:**
 
-- **Description:** third person. Say what it does and when to use it, in words the user would type. Put the main use first, since listings cut at 1,536 characters (**Docs**). Don't summarize the steps: one widely used skill library reports that agents then follow the summary and don't open the skill. [R §3]
-- **Body:** under 500 lines (**Docs**). Put the most important instructions first, because compaction keeps only the first 5,000 tokens.
+- **Description:** third person. Say what it does and when to use it, in words the user would type, indirect ones too ("this keeps going wrong"). Put the main use first, since listings cut at 1,536 characters (**Docs**). Don't summarize the steps: one widely used skill library reports that agents then follow the summary and don't open the skill. [R §3]
+- **Body:** under 500 lines (**Docs**). Put the most important instructions first, because compaction keeps only the first 5,000 tokens; in recordings from late 2026 the cut stood at 20,000 characters.
 - **Reference files:** one level down from `SKILL.md`, each with a "read this when" line. Add a table of contents to any over 100 lines (**Docs**). Split variants into separate files so only one is read.
 - **Scripts:** anything a program can check. Only the output enters the window.
 - **State the ends:** what it reads, what it writes, where it stops, and what it must ask about.
@@ -410,9 +411,9 @@ Three more, from one folder on 2026-12-22:
 1. Find the line that should have caught the problem. Rewrite it before adding a new one.
 2. Reread the rules around it. Narrowing one rule can make another false.
 3. Have the change checked by something that didn't write it.
-4. Leave a short watch note saying what to look for, and check it at the next real run.
+4. Where your own review wouldn't show a fault, leave a short watch note in one list for all folders (here `_core/watch.md`). It is checked later, from the recordings, not during the work.
 
-**Seen here:** one folder's rule was to re-run test cases after every skill edit. It dropped nine pending re-runs in favour of watch notes, checked at the next real use. [W "F3. The regression fixtures and the watch notes are two answers to one question (12 files, 5 folders)"]
+**Seen here:** one folder's rule was to re-run test cases after every skill edit. It dropped nine pending re-runs in favour of watch notes, checked at the next real use. Most were then forgotten: of 15 that could have been checked by 2026-12-23, 12 had no mark. A daily sweep does it now. [W "F3. The regression fixtures and the watch notes are two answers to one question (12 files, 5 folders)"]
 
 **Costs:** a review sheet takes longer than the edit. That is worth it for a skill many tasks depend on.
 
@@ -444,7 +445,7 @@ Three more, from one folder on 2026-12-22:
 1. List every rule with its home before and after. The user rules on each kind of cut. Add the rule to its new home before removing it from the old one.
 2. Search for every pointer to the section a rule leaves, and read what the pointer expects to find. A test for dead headings isn't enough: it passed while a skill still cited a section for a rule that had moved out (one case).
 3. Keep the edits as data, so that one script can check that each old text stands once, and another can compare the installation with what was approved.
-4. Try the same few requests before and after, each with a fresh subagent told only the task. Run the second round from a new session, since an open one keeps the old text. This shows what a session says it would do, so leave a watch note for the next two real sessions.
+4. Try the same few requests before and after, each with a fresh subagent told only the task. Run the second round from a new session, since an open one keeps the old text. This shows what a session says it would do, so leave a note in the watch list, with two runs.
 
 **Measured (n=1):** splitting one root file into a routing table and area files took it from 16.0 KB to 9.1 KB. No one measured whether the work got better. [T §2; TA "Applied, 2026-11-16"]
 
@@ -611,7 +612,7 @@ One folder per piece of work. Moving the folder to `complete/` is its status, so
 **Typical use,** lightest first:
 
 1. **A deny rule** in `settings.json` for a folder or tool that is off limits. It costs no prompt.
-2. **A git commit check** for mechanical rules. It speaks only when something fails.
+2. **A git commit check** for mechanical rules. It speaks only when something fails. Block only on what is itself the rule (a section is there, a length is kept), never on a figure that stands for quality, such as sentence length or readability.
 3. **A Stop hook** that says once that files are uncommitted or the handoff is untouched.
 4. **A hook that blocks an action,** with one short line saying what to do instead.
 5. **A hook that asks.** Keep this for actions that are hard to notice or undo.
@@ -669,6 +670,7 @@ claude plugin install core@<name>
 | `next-session-prompt` | Write the next session's opening message | `../plugin/skills/next-session-prompt/` |
 | `staged-run` | Plan, run and close a job of several sessions | `../plugin/skills/staged-run/` |
 | `audit-instructions` | Review a `CLAUDE.md`, a skill or a process page | `../plugin/skills/audit-instructions/` |
+| `convert-to-rules` | Turn a report, notes or a run of corrections into rules, as a sheet to approve | `../plugin/skills/convert-to-rules/` |
 | `design-interview` | Narrow one open decision, a question at a time | `../plugin/skills/design-interview/` |
 | `skill-creator` | Build and test a new skill | Supplied by Anthropic |
 | `consolidate-memory` | Merge and prune auto memory | Supplied by Anthropic |
