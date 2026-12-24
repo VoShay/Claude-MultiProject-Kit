@@ -128,6 +128,7 @@ A fault fix is neither. It is meant to change results, so it is judged by explai
 
 - **Plant a fault** and confirm that the check reports it. Do this once for each new check.
 - Ask what the check leaves out: which cases, which ranks, which steps in between.
+- **Follow the recovery steps yourself,** word for word, from the place where they'll be used. A report of a failure can be right and its instructions wrong. A reader of this kit stopped a run halfway after more than a thousand passing tests: the command in the report started a new run, because one value read differently in a terminal than in the background service that had made the report.
 - Now and then, test the reference itself against something slower and more thorough.
 - When a trial passes by the letter and you still doubt it, don't keep it. Give it to the user with the reason.
 

@@ -2,6 +2,14 @@
 
 The number is the `version` in `plugin/.claude-plugin/plugin.json`.
 
+## 0.10.3
+
+- **`/core:execute-plan`:** while a checkpoint is open, the `Next step` line says that it waits for your word to go on. In a small trial (one invented item, one run) the next session waited rightly, but only because the session before it had added such words by itself. The new wording hasn't been run.
+- **The rules template** has a rule for getting stuck: after three attempts that leave the same failure unchanged, Claude stops and tells you what it tried.
+- **The trials guide** has a lesson on recovery steps: follow them yourself, word for word, from the place where they'll be used.
+
+Both the rule and the lesson come from a reader of the kit.
+
 ## 0.10.2
 
 - **A later review round works out every answer key again,** and checks every fact that a plan assumes. Until now it looked only at what had changed in the item's own folder, so a key could pass although its worksheet had changed. A reader of the kit found this. In a small trial (one invented item, three runs for each text) the old text caught the wrong key once, the new one all three times.

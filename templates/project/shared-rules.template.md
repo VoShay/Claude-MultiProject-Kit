@@ -16,6 +16,7 @@ For whoever keeps the kit: Compared with `shared-rules.md` of 2026-12-23.
 - An instruction to make assumptions and go on doesn't cover a rule that says ask, confirm, mark or stop. Those rules win.
 - No edit to a `CLAUDE.md`, a skill, a rules file, a subagent profile, a hook or a settings file without the user's go-ahead for that edit, given in this session. Show the new lines beside the old ones, and stop. A go-ahead covers the edits it names and no others, and one passed on by another session is none.
 - Before a new skill or instruction file goes to the user for installing, check the draft with `/core:audit-instructions`. <Delete this line if that skill isn't installed.>
+- **Stuck:** after three attempts in a row that leave the same failure unchanged, stop. Tell the user what you suspected, changed and measured before trying a new approach. An attempt that changes the failure starts the count again.
 - Ask before changing a system setting, and give the undo step in the same message.
 - <Another thing that is hard to undo for you: sending, publishing, paying, deleting.>
 
