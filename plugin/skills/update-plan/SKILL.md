@@ -24,7 +24,7 @@ Run from the project root: the folder Claude Code was opened at. The command goe
 - **Review notes:** a PLAN REVIEW block or freeform notes, from the conversation or a supplied file. When the user's message rules an open marker and brings no review, do steps 6 and 5 of §4 and run no review. When none is supplied, no marker is ruled and `plan.md`'s Next step names a ruling the user owes and no review, ask which is wanted and run nothing until they answer. Otherwise, when none is supplied, run the review as a subagent:
   1. Send the checks `/review-plan` §4 marks **[list]** to a `sweeper` subagent, with the item folder's path.
   2. Run `/review-plan <item>` as one subagent on the `reviewer` profile, naming in the call the model or effort that the profile doesn't set. Such a subagent has no Skill tool and can start no sweeper, so its brief gives the review skill's full path, the item and the sweeper's list: "Read `<full path>/review-plan/SKILL.md` and follow it for `<item>`; return the block." The review-plan folder stands beside this skill's own folder.
-  3. For a round after the first, the brief also carries the previous round's table from `<item>-decisions.md` and a diff of the item folder that holds that round's changes and everything after them (`git diff` from the last commit before those changes: the parent of the commit that first holds the round's heading, or an earlier one where the changes were committed before the heading. Where the project is no git repository, or no such commit holds the item, say so in the brief and the round is reviewed in full). The sweeper then checks only the rows, stages and markers that diff touches.
+  3. For a round after the first, the brief also carries the previous round's table from `<item>-decisions.md` and a diff of the item folder that holds that round's changes and everything after them (`git diff` from the last commit before those changes: the parent of the commit that first holds the round's heading, or an earlier one where the changes were committed before the heading. Where the project is no git repository, or no such commit holds the item, say so in the brief and the round is reviewed in full). The sweeper then checks every row of Facts assumed, since that diff doesn't show a cited file that has changed, and only the stages and markers that the diff touches.
   4. A reviewer's return with no `VERDICT:` line is not a review: run that reviewer once more, and if the second return has none either, record no round, tell the user, and stop. It is never read as approve.
   5. Where the project has no `sweeper` or `reviewer` profile, run each as a general-purpose subagent with the same brief, a model and effort named (a strong model for the review, a cheaper one for the list) and the line "read-only: create, edit, move and delete nothing," and say so in the report.
 
@@ -82,7 +82,7 @@ Work in this session. Run at most one review subagent, with the sweeper that fee
 
 Concisely, in the register the Governing files set for writing the user reads:
 - Counts first: findings rejected and why, then opened as markers, then accepted, with what changed in the scoping.
-- Any rejected blocking finding, by number, stated plainly.
+- Any blocking finding that was rejected or graded lower, by number, stated plainly, and the number of blocking findings fixed since a reviewer last read the scoping.
 - The decisions the user must rule before execution, if any.
 - Next step as written in `plan.md`.
 - What is uncommitted.

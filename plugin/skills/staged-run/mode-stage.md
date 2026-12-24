@@ -4,19 +4,19 @@
 
 Give the titles below only where the app lets a session set them.
 
-**If `log.md` says the run is open, this is a takeover.** Do step 1 below. At a takeover, read the old staging session's last messages and ask it what it has in hand. Leave what it has begun to it until it answers. Start nothing, whatever the opening message says: the sessions in `log.md` exist, and you tell the user so. A part with no session there was never started: name it to the user, and start it only when they then ask. Title this session "<run>: staging <n> (active)" and the last one "<run>: staging <n-1> (closed)". Log this session's number and id, send the id to every unfinished session, set your own hourly timer, and one for each go that waits for the pace (the timers in the log were the last session's and no longer run), commit, and go to section 4. The takeover counts as an hourly look.
+**If `log.md` says the run is open, this is a takeover.** Do step 1 below. At a takeover, read the old staging session's last messages and ask it what it has in hand. Leave what it has begun to it until it answers. Start nothing, whatever the opening message says: the sessions in `state.md` exist, and you tell the user so. A part with no session there was never started: name it to the user, and start it only when they then ask. Title this session "<run>: staging <n> (active)" and the last one "<run>: staging <n-1> (closed)". Put this session's number and id in `state.md`, send the id to every unfinished session, set your own hourly timer, and one for each go that waits for the pace (the timers in it were the last session's and no longer run), commit, and go to section 4. The takeover counts as an hourly look.
 
 Otherwise, in this order. Nothing runs in the background before step 6.
 
 1. Check with `get_session` ("self") that this session is on the plan's model, effort and permission mode. If not, tell the user and stop.
-2. Write in `log.md` the line `**Run:** open, <date>`, the base commit (HEAD before this commit), this session's number (1) and id, and the bars from `get_usage`. Title this session "<run>: staging 1 (active)". Commit.
+2. Write in `log.md` the line `**Run:** open, <date>`, the base commit (HEAD before this commit), and the bars from `get_usage`. Make `state.md`, with this session's number (1) and id. Title this session "<run>: staging 1 (active)". Commit.
 3. Start every sub session with `start_session`, each with its message from `templates.md`:
    - `initiation` "user_asked", `context` "fresh", `wake_when_done` true, `use_worktree` false (a build run's parts make their own)
    - a `background` that only names the run, its folder and its plan file (under 80 characters is refused)
    - the plan's model, effort and permission mode, where the tool takes them
    - a plain name, such as `<run>-a`
 
-   The first part begins now. So does one that opens by asking the user something, but it starts no subagent until told to begin. Every other one replies `ready` and stops. Start them one at a time, and log each name and `local_` id before the next start.
-4. Read each one back with `get_session`. Tell the user at once of a wrong model, effort or mode, and of any refused start. Log each name and `local_` id, and commit.
+   The first part begins now. So does one that opens by asking the user something, but it starts no subagent until told to begin. Every other one replies `ready` and stops. Start them one at a time, and put each name and `local_` id in `state.md` before the next start.
+4. Read each one back with `get_session`. Tell the user at once of a wrong model, effort or mode, and of any refused start. Note in `state.md` what was read back, and commit.
 5. Once read back, detach each one with `detach_session` (it can't be undone), so that only its own messages wake this session. Refused, or no such tool: log it and carry on; the app will then wake this session whenever a part ends a turn.
 6. Write `brief.md` and commit it. Tell the user which session needs them first, with its link, or that none does. Set a one-minute background timer. On the turn it opens, set the first hourly timer and tell the user that they can leave.

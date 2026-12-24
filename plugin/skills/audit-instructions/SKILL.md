@@ -49,7 +49,7 @@ Find what would make an agent go wrong, small faults included. A checkup doesn't
    - Is it loaded and read **before the act** it governs?
    - Does anything else you have read say it differently?
 
-   Note every fault as you meet it, small ones too. Look also for safeguards or checks that have never fired, and for history among the rules.
+   Note every fault as you meet it, small ones too. Look also for safeguards or checks that have never fired, and for history among the rules. Where the target has been in use, open what a few of its runs since the rule was written have left (records, logs, commits): what a rule asks for and isn't there, and what the runs write that no rule asks for.
 
 **5. Walk it** in three real cases: the ordinary one; one that starts in the middle (second run, stop, return); one with something missing or refused. At each step ask:
    - What does it use, and which earlier step or file made it? Same name in both places?

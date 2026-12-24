@@ -559,7 +559,7 @@ Also ruled: a different route to an equal answer isn't a difference; a small los
 | [examples/confirm.sh](examples/confirm.sh) | Old, new, old, new, by stashing the change in git | The idea; it calls a benchmark script, and you need one of your own |
 | [examples/outcome.py](examples/outcome.py) | Sorts differing rows into same, tie and different | The idea; put in the field names of your own results |
 
-The three files are copies made on 2026-12-21. They are kept as they ran, except that the project's own names and paths have been replaced by places to fill in, and they won't run elsewhere until those are filled.
+The three files are copies made on 2026-12-21. The project's own names and paths have been replaced by places to fill in, and they won't run elsewhere until those are filled. `confirm.sh` was mended on 2026-12-23, after a reader's report; the other two are kept as they ran.
 
 ## C5 What is still unproven
 

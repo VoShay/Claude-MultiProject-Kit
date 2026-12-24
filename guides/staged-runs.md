@@ -27,7 +27,7 @@ Written 2026-12-22, while the last parts of the library project's run were still
 | Layer | Does | Never does |
 |---|---|---|
 | **The user** | Rules on the plan before it starts, and on results as they come | Has to carry messages between sessions |
-| **Staging session**, one | Holds the plan, the log and the page the user reads. Starts the others, sets the pace, checks each result, brings rulings to the user and passes them on | Runs a part's tests, unless the part is very small, or approves anything in the user's place |
+| **Staging session**, one | Holds the plan, the log and the page the user reads. Starts the others, sets the pace, has each result checked, brings rulings to the user and passes them on | Runs a part's tests, unless the part is very small, or approves anything in the user's place |
 | **Sub session**, one for each part | Designs its part's test, briefs its subagents, judges what they return, writes up the result | Writes outside its own folder |
 | **Subagent**, many | One closed job: a read, a draft, an answer, a check | Decides what a result means |
 
@@ -286,9 +286,9 @@ The message that starts a session is then short: which sections to read, and the
 
 ## S8 A report is not proof
 
-**Covers:** what the staging session does when a part says it is finished.
+**Covers:** what happens when a part says it is finished.
 
-**Typical use:** before anything goes on the page the user reads:
+**Typical use:** before anything goes on the page the user reads, one fresh subagent, the checker, does the list below. It writes what it opened and found to a file and returns 15 lines at most. The staging session looks up the serious faults and one thing that passed (the user, 2026-12-23; reasons and figures: the review of the staging sessions, under Sources). **Not tried yet in this form:** until then the staging session did the list itself.
 
 1. Read the results file whole, and what was committed.
 2. **Count again from the raw records,** with a short script of your own.
@@ -300,9 +300,9 @@ The message that starts a session is then short: which sections to read, and the
 
 **Seen here:** every count matched. The reading still found things the parts had not: a fix that contradicted a ruling from the night before, and four fixes that changed what looked like the user's own invention, found only by reading all 348.
 
-**Costs:** the largest part of the staging session's own work.
+**Costs:** done by the staging session, it was the largest part of its work: 29 to 43% of what filled it, in five runs (**Measured**).
 
-**Skip it when:** we wouldn't. It is the reason for having a staging session.
+**Skip it when:** we wouldn't. In four runs' logs it found 52 faults that the parts had missed.
 
 **Adapt it:** take it whole.
 
@@ -381,11 +381,11 @@ Low effort on Opus caught as many planted faults as medium, and cost 3% less. Tw
 **Typical use:**
 
 - **Every sub session can stop at any batch.** Its results file has a short "Where it stands" section: what is done, what is left, the next step, and where its scratch files are.
-- The log has a "What comes next" list, so the staging session can carry on after its conversation is summarized.
-- **Say what a fresh staging session does with an open run.** Its opening message is the same one, and without a line for this it would start every session again. The skill has it (`mode-stage.md`): start nothing, read the log, send each unfinished session the new id. **Not tried yet.**
+- **A one-screen `state.md`, written over at each change,** holds the sessions, what runs, what waits and what comes next, so the staging session can carry on after its conversation is summarized. The log is history: searched, never read whole. **Not tried yet.**
+- **Say what a fresh staging session does with an open run.** Its opening message is the same one, and without a line for this it would start every session again. The skill has it (`mode-stage.md`): start nothing, read `state.md`, send each unfinished session the new id. **Seen here:** takeovers in three runs; each cost about 160,000 tokens before any work, and some facts stood in no file.
 - **Have the hourly look notice silence.** Once sessions are detached, a dead one sends nothing. One that hasn't changed between two looks, and names no wait, is asked; if it doesn't answer, the user is told. **Not tried yet.** Both gaps, and the row on a failed job, were found on 2026-12-22 by a fresh reader who walked a made-up run through the library project's copy of this method.
 - **When the user says stop, tell every working or waiting session at once.** Each lets what is running finish, commits, and starts nothing on any later wake, a timer's included, until the user says so.
-- **Give each sub session a size limit.** At it, the session saves its place, commits and ends, and a fresh one carries on. The teaching project's is 250,000 tokens (**Ruled** there). That is too tight for some work: the tools project's three sub sessions peaked at 555,000, 630,000 and 730,000 (**Measured**). The staging session needs a limit too. The tools project's reached 965,000, since it also ran trials of its own.
+- **Give each sub session a size limit.** At it, the session saves its place, commits and ends, and a fresh one carries on. The teaching project's is 250,000 tokens (**Ruled** there). That is too tight for some work: the tools project's three sub sessions peaked at 555,000, 630,000 and 730,000 (**Measured**). The staging session has none (the user, 2026-12-23): it saves its state and lets the app compact it, since a takeover leaves no more room and needs the user there.
 - **After a stop, clear what starts by itself:** list what is waiting in the shared queue for heavy jobs, and cancel this run's.
 - **At the close:** list what was ruled and not yet installed, each as a line in the project's own task list. Install in an ordinary session, not in this one. A sub session is archived once nothing is left for it or from it (the skill, section 5); ask the user about the rest.
 
@@ -445,5 +445,7 @@ If a project tries it, add what happened here.
 ## Sources
 
 The records behind this page are private to the owner of this copy.
+
+**The review of the staging sessions,** 2026-12-23: `staging-postmortem/findings.md`, beside `guides/` in the private copy.
 
 **Checked on 2026-12-22,** against the transcripts, git and the shared board: the hours with nothing typed, the timer that woke after the reset, the start of the three sub sessions, the restart that stood down, how full each window got, the subagents' effort, the merges and the clash. The rest of what is marked (Tools) is as that project reported it.

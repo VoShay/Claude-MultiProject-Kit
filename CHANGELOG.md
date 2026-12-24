@@ -2,6 +2,16 @@
 
 The number is the `version` in `plugin/.claude-plugin/plugin.json`.
 
+## 0.10.2
+
+- **A later review round works out every answer key again,** and checks every fact that a plan assumes. Until now it looked only at what had changed in the item's own folder, so a key could pass although its worksheet had changed. A reader of the kit found this. In a small trial (one invented item, three runs for each text) the old text caught the wrong key once, the new one all three times.
+- **Before anything is installed,** the keys are worked out once more and each draft is compared with the file it would replace. Not tested in this form.
+- **A plan can leave a point to Claude,** within limits you set. Every such choice is listed in the report.
+- **Smaller things in the planning skills:** the end report names a serious finding that was graded lower and says how many serious fixes no reviewer has read. The summary of the interview lists what was assumed. The plan's reviewer also looks for parts nobody asked for.
+- **`/core:audit-instructions`** also looks at what past runs of a skill have left behind.
+- **`/core:staged-run`:** a fresh helper checks each finished part. Where the run stands is kept on one screen, which the staging session reads again after its conversation has been summarized; it has no size limit any more. Not yet tried in a whole run.
+- **Scripts,** four of the faults reported by the same reader, who ran them on Linux: `typed_messages.py` stopped at a damaged line and now names it; `audit_runs.py` didn't know Linux paths; `check_quotes.py` ended with 0 though a quote was missing; the example `confirm.sh` went on after a failed benchmark. The mended versions have been run on Windows only.
+
 ## 0.10.1
 
 - **`/core:staged-run`:** a staging session that takes over first asks the old one what it has in hand. In a run across several projects, each session follows the `CLAUDE.md` of the project it changes.

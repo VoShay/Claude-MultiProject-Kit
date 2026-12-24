@@ -11,7 +11,8 @@ runs.json: {"<run>": {"agent": "<id>", "model": "opus", "effort": "medium",
 A run is BAD at another model or effort; or if a file tool had no path, or a path outside "allow" and
 "write"; or if it wrote outside "write"; or loaded a skill or used a tool its entry doesn't name. A run
 needs a LOOK if a shell command names a full path outside the list, or none at all, since it then runs in
-the live project; or if it uses "..", a home folder or an environment variable, which can lead anywhere.
+the live project; or if it uses "..", a home folder or an environment variable, which can lead anywhere; or if a
+line of its transcript can't be read.
 A script can't be sure what a shell command opens: a relative path beside a listed one isn't caught. So
 every command is printed whole, and "ok" with commands to read isn't settled until they are read. Exits 1
 if any run is BAD or needs a LOOK.
@@ -24,6 +25,8 @@ import sys
 FILE_TOOLS = {"Read", "Grep", "Glob"}
 WRITE_TOOLS = {"Write", "Edit"}
 PLUMBING = ("andback", "update_plan", "ToolSearch")     # hand-back and the like: no file is opened
+# How a full path begins: C:/ or C:\, /c/, a home folder or any /two/parts, /tmp, //server/share
+FULL = r"(?:[A-Za-z]:[\\/]|/[a-zA-Z]/|//?(?=[\w.@+-]+/[\w.@+-])|/(?=(?:tmp|home|root|etc|usr|var|opt|mnt|Users)\b))"
 
 
 def norm(p):
@@ -40,11 +43,11 @@ def shell_faults(cmd, roots):
     """What a command names that isn't on the list, with NAME=path set earlier in it filled in."""
     vague = re.findall(r"(?:^|[\s\"'=/\\])(\.\.)(?=[/\\\s\"';]|$)|(~)(?=[/\\\s]|$)|(\$\{?HOME\b|\$env:\w+|%\w+%)", cmd)
     vague = sorted({"uses " + next(x for x in v if x) for v in vague})
-    for name, value in re.findall(r"(?:^|[;\n&|]\s*|\s)\$?(\w+)\s*=\s*[\"']?([A-Za-z]:[^\s\"';]+|/[a-zA-Z]/[^\s\"';]+)", cmd):
+    for name, value in re.findall(r"(?:^|[;\n&|]\s*|\s)\$?(\w+)\s*=\s*[\"']?([A-Za-z]:[^\s\"';]+|" + FULL + r"[^\s\"';]+)", cmd):
         cmd = re.sub(r"\$\{?" + name + r"\b\}?", lambda m, v=value: v, cmd)
-    quoted = re.findall(r"[\"']((?:[A-Za-z]:[\\/]|/[a-zA-Z]/)[^\"'\n]+)[\"']", cmd)
-    bare = re.findall(r"(?<![\w\"'/])((?:[A-Za-z]:[\\/]|/[a-zA-Z]/)[^\s\"';|)>]+)", cmd)
-    paths = [q.split("*")[0] for q in quoted + bare]
+    quoted = re.findall(r"[\"'](" + FULL + r"[^\"'\n]+)[\"']", cmd)
+    bare = re.findall(r"(?<![\w\"'/:.*}~%\\])(" + FULL + r"[^\s\"';|)>]+)", cmd)
+    paths = [q.split("*")[0] for q in quoted + bare if not q.startswith("/dev/")]
     if not paths:
         return vague + ["names no full path"]
     return vague + sorted({q for q in paths if not inside(q, roots) and "/tool-results/" not in norm(q)})
@@ -57,8 +60,14 @@ def read_run(folder, r):
     if not os.path.exists(path):
         return [f"no transcript: {path}"], look, shell, models, efforts, tokens
     with open(path, encoding="utf-8") as f:
-        for raw in f:
-            d = json.loads(raw)
+        for n, raw in enumerate(f, 1):
+            if not raw.strip():
+                continue
+            try:
+                d = json.loads(raw)
+            except ValueError:
+                look.append(f"line {n} can't be read, so what the run did there isn't known")
+                continue
             if d.get("type") != "assistant":
                 continue
             m = d["message"]

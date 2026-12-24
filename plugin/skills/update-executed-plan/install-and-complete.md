@@ -1,6 +1,11 @@
 # /update-executed-plan: installation and completion
 
-Read when every Ready condition in `SKILL.md` §5 holds, before asking the user to rule installation.
+Read when every Ready condition in `SKILL.md` §5 holds, before asking the user to rule installation or acting on a ruling already given.
+
+**Check against the files as they stand now,** before asking for the ruling, and again just before the first write:
+- **Sources.** Derive again, from its source, every key, worked solution and exemplar that nobody has derived today.
+- **Files to be replaced.** Compare each installed file with the draft that would replace it. Every difference has to be one that this item made on purpose; any other is an edit made since the draft was begun, and goes into the draft.
+- Record both in `<item>-audit.md`, and tell the user what had changed. If a draft had to change or a marker was opened, test `SKILL.md` §5's Ready conditions again before anything is asked or installed.
 
 **Installation, only on the user's ruling.** Ask the user to rule installation. Append their ruling to `<item>-decisions.md` as a Q entry (SKILL.md §4.4's form), with the destination and file names. Then:
 - install the finished files to the destination in the scoping's Installation section, or the one the user names; if neither names the installed file names, ask;

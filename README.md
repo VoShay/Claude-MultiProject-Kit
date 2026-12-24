@@ -79,7 +79,7 @@ The short names work too, such as `/make-plan`, unless your project has a skill 
 - It doesn't make Claude right. The skills ask for sources and checks, and you still have to look.
 - It doesn't replace your judgment: what the files don't settle comes back to you as a question. That is more questions than you may be used to.
 - It isn't cheap. The skills' descriptions add roughly 1,100 to 1,500 tokens to every session (Claude Code's own estimates, December 2026). A plan with its reviews takes several sessions, and a staged run can use a large part of a week's limit. For one small task, just ask Claude.
-- **It was made and used on one Windows PC,** with Claude Code 2.1.354 in December 2026. Nobody has tried it on a Mac, on Linux or in the claude.ai chat. The scripts are called with `python`. A Mac usually has only `python3`: tell Claude to use that. On Windows, try `py`.
+- **It was made and used on one Windows PC,** with Claude Code 2.1.354 in December 2026. Nobody has tried it on a Mac or in the claude.ai chat. On Linux, one reader has run the scripts of 0.10.1; the skills haven't been tried there. The scripts are called with `python`. A Mac usually has only `python3`: tell Claude to use that. On Windows, try `py`.
 - Much of the evidence in the guides is one person's, often a single case. Each line says which kind it is. Codes in brackets point to records that aren't published.
 
 ## Update, switch off, remove

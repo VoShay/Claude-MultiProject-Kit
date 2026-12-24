@@ -9,14 +9,14 @@
 
 **Goal:** <what the user will have at the end>
 **Kind:** question run / queue run / build run
-**Next step:** <the user rules on the decisions / the run is open, and log.md holds where each session stands>
+**Next step:** <the user rules on the decisions / the run is open, and state.md holds where each session stands>
 
 ## Decisions
 
 1. **<Decision>.** <The facts.> *Recommended:* <one course, and what it costs>. *Or:* <each other real course, and what it costs>. Why the first: <the reason>.
 2. **Pace.** <The user's shared rules / other lines.> The week: <the limit, and what happens at it>. <Which project gives way, if another shares the bar.>
 3. **If the staging session dies in the night.** *Recommended:* nothing automatic; the user types "continue". The cost: the run waits until then. *Or:* a one-time scheduled task just after the reset, which stops if a heartbeat file is recent. The cost: <what it costs here>. It needs the user's yes. Why the first: <the reason>.
-4. **Size limits.** <400,000> tokens for a part, <400,000> for the staging session.
+4. **Size limit.** <400,000> tokens for a part. The staging session has none.
 <Once ruled: the date and the user's words, with the facts it was ruled on kept.>
 
 ## The parts (a question or build run)
@@ -46,7 +46,7 @@ Room now: <bars, date, time>. A run costs: <not known until the first batch>. Th
 These bind every session and are repeated in every subagent's brief.
 
 - <Question run:> Read-only: <paths>. <Queue run:> A job changes only the files its card names. <Build run:> A part changes only its own files, on its branch; nobody but the staging session touches the main branch.
-- Each session writes only its own subfolder, besides that. The staging session alone writes `plan.md`, `log.md`, `brief.md`, <and the project's handoff files>.
+- Each session writes only its own subfolder, besides that. The staging session alone writes `plan.md`, `state.md`, `log.md`, `brief.md`, <and the project's handoff files>.
 - Test copies are built in scratch from the base commit.
 - Never: <send or publish anything, install, change a setting, edit an instruction file, write to memory, delete outside a session's own scratch>.
 - What the user hasn't decided is named and left open.
@@ -100,7 +100,7 @@ Change only: <files>
 By: <the skill or rule that says how>
 Checks: <what must be true, and how it is shown>
 Rests on: <an earlier job, or nothing>
-Checked in full by the staging session: <yes, when the user will rule on it or a later job rests on it>
+Checked in full, by a fresh checker: <yes, when the user will rule on it or a later job rests on it>
 ```
 
 ## log.md
@@ -109,11 +109,7 @@ Checked in full by the staging session: <yes, when the user will rule on it or a
 # <run>: the staging session's log
 
 **Run:** open, <date>
-**Base commit:** `<hash>`. **Staging session:** `<local_ id>`. Times are <zone>.
-
-## Sessions
-| Session | Name | Id | Model, effort and mode, read back | State |
-|---|---|---|---|---|
+**Base commit:** `<hash>`. Times are <zone>.
 
 ## Usage
 | When | Five-hour bar | Week | Note |
@@ -121,9 +117,24 @@ Checked in full by the staging session: <yes, when the user will rule on it or a
 
 ## Events
 - <time>. <For a finished part: the commit, what was counted again, which cases were opened, what was not. For a ruling: the user's words exactly, then how they were read.>
+```
 
-## What comes next
-1. <the next step, and what it waits for; timers that are set, and what each is for>
+## state.md
+
+Written over, never added to; 60 lines at most. What is over goes to `log.md` in a line.
+
+```
+# <run>: where it stands, <time>
+
+**Staging session:** <n>, `<local_ id>`. **Working by:** <the mode page and step, or section 4>. **Stopped by the user:** <no / since when>.
+
+| Session | Name | Id | Model, effort and mode, read back | State |
+|---|---|---|---|---|
+
+**Running:** <each timer, command and subagent: id, what for, when it ends>
+**Waits for the user:** <what, since when, which session it holds up>
+**Promised or agreed in the chat:** <what no other file holds yet>
+**Next:** <the next step, and what it waits for>
 ```
 
 ## brief.md

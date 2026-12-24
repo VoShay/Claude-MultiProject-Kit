@@ -27,7 +27,7 @@ Run from the project root: the folder Claude Code was opened at. The command goe
   1. Send the checks `/review-executed-plan` §4 marks **[list]** to a `sweeper` subagent, with the item folder's path.
   2. Run `/review-executed-plan <item>` as one subagent on the `reviewer` profile, naming in the call the model or effort that the profile doesn't set. Such a subagent has no Skill tool and can start no sweeper, so its brief gives the review skill's full path, the item and the sweeper's list: "Read `<full path>/review-executed-plan/SKILL.md` and follow it for `<item>`; return the block." The review-executed-plan folder stands beside this skill's own folder.
   3. For a round after the first, the brief also carries the previous round's table from `<item>-decisions.md` and a diff of the item folder that holds that round's changes and everything after them (`git diff` from the last commit before those changes: the parent of the commit that first holds the round's heading, or an earlier one where the changes were committed before the heading. Where the project is no git repository, or no such commit holds the item, say so in the brief and the round is reviewed in full).
-  4. When one reviewer's reading for the round (the drafts, their sources and the Governing files; in a round after the first, the table, the diff and what they touch; bytes ÷ 4) would pass about 75-80k tokens, run one reviewer per deliverable (second argument: its draft file name) and one cross reviewer (second argument `cross`), and treat their blocks as one round, its findings numbered in one series.
+  4. When one reviewer's reading for the round (the drafts, their sources and the Governing files; in a round after the first, the table, the diff, what they touch, and every key with its source; bytes ÷ 4) would pass about 75-80k tokens, run one reviewer per deliverable (second argument: its draft file name) and one cross reviewer (second argument `cross`), and treat their blocks as one round, its findings numbered in one series. Once all have ended, count the blocks, one per deliverable and one cross: a missing one is a return with no `VERDICT:` line (item 5).
   5. A reviewer's return with no `VERDICT:` line is not a review: run that reviewer once more, and if the second return has none either, record no round, tell the user, and stop. It is never read as approve.
   6. Where the project has no `sweeper` or `reviewer` profile, run each as a general-purpose subagent with the same brief, a model and effort named (a strong model for the review, a cheaper one for the list) and the line "read-only: create, edit, move and delete nothing," and say so in the report. Where a draft's keys cite web sources, the reviewer needs a web tool to re-derive them: give the review to a subagent that has one, and say which.
 
@@ -86,7 +86,7 @@ An approving review alone does not meet these. Pending follow-up after use does 
 
 **If not ready,** hold. Set `Next step` to what is still needed: the stage to finish, written `/execute-plan <item> from Stage <k>`; the ruling or the checkpoint return the user owes; or `/review-executed-plan <item> as a subagent of a fresh /update-executed-plan session` when a fix changed a key, added content beyond the finding's Fix line, or touched a draft no finding named. Do not launch it.
 
-**Installation and completion, only on the user's ruling.** When every Ready condition above holds, read `install-and-complete.md` in this skill's folder before asking the user to rule installation, and follow it.
+**Installation and completion, only on the user's ruling.** When every Ready condition above holds, read `install-and-complete.md` in this skill's folder before asking the user to rule installation or acting on a ruling already given, and follow it.
 
 ## 6. Rules enforced
 
@@ -99,7 +99,7 @@ An approving review alone does not meet these. Pending follow-up after use does 
 
 Concisely, in the register the Governing files set for writing the user reads:
 - Counts first: findings rejected and why, then marked out of scope or opened as markers, then fixed, with the files changed.
-- Any rejected blocking finding, stated plainly.
+- Any blocking finding that was rejected or graded lower, stated plainly, and the number of blocking findings fixed since a reviewer last read the drafts.
 - Check results from the re-run, failures and "not checked" first.
 - Where the item stands: held (and what is needed), or installed and moved to the finished place (with the installed paths).
 - Rulings the user still owes, the follow-up after use they chose to track, and each closing step run.

@@ -23,9 +23,10 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 
 - The user rules on the plan before anything starts, and on what comes out. Never pass on an approval they didn't give. One that a sub session must have is given in that session: send the user its link.
 - Start sub sessions only in a turn the user typed. After a refusal, tell the user its words and try no other way round; try the same start again only in a turn where the user asks for it.
-- When you start a timer, background command or subagent, write its id and purpose in `log.md` in the same turn.
-- Over 200,000 tokens, before ending a turn to wait (for a timer, a run, a subagent or the user), bring `log.md` up to date and commit: the app may compact a session idle for about an hour.
-- **After a compaction,** first reread this skill, the `mode-` page you last worked by unless `log.md` shows its last step done, the project's notes for this skill, the plan's rulings, and in `log.md` the sessions and "What comes next". The summary is a lead, not a source: a number, quote, verdict or approval counts only if a file holds it. A check cut in the middle starts again. Look up each id in `log.md` before you start one like it: the app's own list can come back empty.
+- **The staging session does no part's work.** What the user adds, to the run or beside it, gets a session of its own, started in that same turn: only a turn they typed can start one. Answer here what `state.md`, `brief.md` or one more file answers.
+- When you start a timer, background command or subagent, write its id and purpose in `state.md` in the same turn.
+- Over 200,000 tokens, before ending a turn to wait (for a timer, a run, a subagent or the user), bring `state.md` up to date and commit: the app may compact a session idle for about an hour.
+- **After a compaction,** before anything else, read `state.md`, this skill, the `mode-` page `state.md` names, the project's notes for this skill, and the plan's rulings. Search `log.md`, never read it whole. The summary is a lead, not a source: a number, quote, verdict or approval counts only if a file holds it. A check cut in the middle starts again. Look up each id in `state.md` before you start one like it: the app's own list can come back empty.
 - When the user says stop, nothing starts on any later wake, a timer's included, until they say so (section 7).
 - A report is not proof: nothing goes on the user's page as checked before section 5 is done.
 - In a question run, no commit subject, session name or message says what a test looks for or how one came out: the parts' subagents may be shown them.
@@ -37,7 +38,9 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 |---|---|---|
 | `plan.md` | Decisions and rulings, parts, limits. For its run it wins over this skill, its pages and the notes | Planning session; from the start on, staging session |
 | `session-briefs.md` | The opening message; a section or card for each part | Planning session |
-| `log.md` | Session ids, usage, events, what was checked, what comes next | Staging session |
+| `state.md` | One screen, written over at each change: sessions, ids of what runs, what waits and for whom, what was promised, what comes next | Staging session |
+| `log.md` | Usage, events, what was checked. Added to, a few lines an event | Staging session |
+| `checks/<part>.md` | What the checker opened, counted and found | The checker (section 5) |
 | `brief.md` | The page the user reads | Staging session |
 | `<part>/results.md` | One part's record, and "Where it stands" | That sub session |
 
@@ -69,7 +72,7 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
 
 ## 4. Every later wake
 
-- **Each wake reads this whole window again.** Nothing to decide: one line, no file opened. Take no work from outside the run while it is open; offer it a session of its own.
+- **Each wake reads this whole window again.** Nothing to decide: one line, no file opened.
 - **One timer an hour** while a part is at work. On it, or when the user asks how it stands, read the new commits (`git log --all` when parts have branches) and each working part's "Where it stands", and nothing else.
 - **A working part unchanged since the last look,** with no wait named that explains it: read it with `get_session` and message it. No answer by the next look: log it as stopped, message it to start nothing more, put it first on `brief.md`, and tell the user. In a queue run the next job that doesn't rest on it then starts; tell the user that it runs out of order.
 - **A part is finished** when its results end with a committed line `Closed: <part>, done`. The app's note that it ended a turn isn't that: it may be waiting for subagents. Check it by section 5.
@@ -80,28 +83,30 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
   - What the part needs from earlier ones goes in `inputs-<part>.md`, not in the message: its subagents may be shown that.
 - **A go is due and the pace forbids it:** set a background timer for when the lines lift, log it, and send the go when it ends. No other session will wake this one.
 - **A part needs a fresh session** (it stopped, died, or reached its size limit): ask the user for a word in this chat, and start it in that turn, with the replacement message in `templates.md`. In a queue run with another job at work, it waits for its go.
-- **Any start on a later wake** (a replacement; a part or job the user adds; a refused start tried again; a part never started, once you have named it to the user and they ask for it): open `mode-stage.md` first, and do its steps 3 to 5 for that session alone: settings, read-back, log, detach. Its part on a takeover isn't meant. Until all three steps are done, "What comes next" in `log.md` keeps the line "starting <part>: steps 3 to 5 of `mode-stage.md`".
+- **Any start on a later wake** (a replacement; a part or job the user adds; a refused start tried again; a part never started, once you have named it to the user and they ask for it): open `mode-stage.md` first, and do its steps 3 to 5 for that session alone: settings, read-back, log, detach. Its part on a takeover isn't meant. Until all three steps are done, `state.md` keeps the line "starting <part>: steps 3 to 5 of `mode-stage.md`".
 - **A part needs a change in a file that another part owns** (a build run): have the owner make it, and tell the part that asked when it is committed.
 - **A follow-up to a finished job** goes back to the session that did it: it knows its files.
 - **The user answers here:** write their exact words and your reading of them in `log.md`, and send both to the session that needs them; in a question run, by its `inputs-<part>.md`. An answer that changes the plan (a limit, the pace, a part) goes into `plan.md` first, dated, beside the line it changes. A new part needs its question, its bar, its number of runs, what it waits for and what it leaves; a new job, a card. Before it is started, write its section or card in `session-briefs.md`, and commit.
 - **The plan names a heartbeat file or a shared board:** write the time to the first on every wake; read the second on your own timers.
-- Keep `log.md`, "What comes next" included, and `brief.md` right at every wake that changes something. Commit both.
+- Keep `state.md` and `brief.md` right, and add to `log.md`, at every wake that changes something. Commit them.
 
 ## 5. Checking a finished part
 
 **Every part:** the commit exists, it holds only that part's files, the results are closed. Question run: also, nothing the part read has changed since the base commit.
 
-**Also, when the user will rule on it or a later part rests on it:**
+**Also, when the user will rule on it or a later part rests on it, a fresh checker checks it:** one subagent (Opus, high), started here on any wake. Its brief names the part's section or card, its commit, the plan with its rulings, the checks of the parts it rests on, and this list:
 
-1. Read the results whole.
+1. Read the results whole, and what the part made, not only its report.
 2. Count again from the raw records, with a script of your own.
 3. Open at least three cases against their source, some at random and some that matter most.
 4. For a check or a tool, plant a fault of your own. Prove your own script the same way.
 5. Ask where the part's check got its facts. One that reads the same data as the thing it tests has the same faults.
 6. Look for clashes with what the user has already ruled, this run's rulings included.
-7. In `log.md`, say exactly what was opened, after opening it.
+7. In the project, write only `checks/<part>.md`; a planted fault goes in a copy in scratch. In that file: what was opened, after opening it, and each fault with its place. Return 15 lines at most: passes or fails, the faults, the clashes, what wasn't checked.
 
-**A part that fails** is marked so in `log.md`. Don't repair it. Nothing that rests on it starts; the next one that doesn't does. A failed commit stays until the user says to undo it.
+**Then, here:** look up in the source each fault that would stop the part, and one thing the checker passed. Compare its clashes with what the user said in this chat. Log the verdict in two lines. A later check of a mend goes to the same checker.
+
+**A part that fails** is marked so in `state.md`. Don't repair it. Nothing that rests on it starts; the next one that doesn't does. A failed commit stays until the user says to undo it.
 
 **Before a merge** (a build run): the main folder has no uncommitted change to the files concerned, and the main branch has been brought into the part's branch and checked there. Show the user a summary by kind, anything dropped or weakened in full, and the undo. After the merge, run the project's checks on the result: parts that pass alone can clash.
 
@@ -117,12 +122,11 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
 ## 7. Pace, stopping, size
 
 - **Pace** is the plan's, or else the user's shared rules'. With neither: full speed to 60% of the five-hour bar, two subagents at a time in each session from there, nothing new from 80%, then a background timer that ends just after the reset. Read the bars before each go.
-- **The user says stop:** write it in `log.md` first, under "What comes next", so that a later wake sees it. Then tell every working or waiting session at once, and cancel this run's waiting jobs in any shared queue. What is running finishes and is committed.
-- **The run goes quiet:** a session cut off by the usage limit can't restart itself. The user types "continue" here; read `log.md` and ask each unfinished session where it stands. Tell them so before they leave.
+- **The user says stop:** write it in `state.md` first, so that a later wake sees it. Then tell every working or waiting session at once, and cancel this run's waiting jobs in any shared queue. What is running finishes and is committed.
+- **The run goes quiet:** a session cut off by the usage limit can't restart itself. The user types "continue" here; read `state.md` and ask each unfinished session where it stands. Tell them so before they leave.
 - **Before a night,** ask the user to check that the PC won't sleep.
-- **At the plan's size limit** (400,000 tokens where it names none; `get_usage`, `context`), bring `log.md` up to date and commit.
-  - With the user there: cancel this session's timers, and give them the opening message again for a fresh session, with "staging session <n+1>" at its end, and the model, effort and permission mode to open it on. That one takes over, by `mode-stage.md`. From then on this session starts, sends and logs nothing for the run; it passes each part's message on to the new one, or to the user while the new one's id is unknown.
-  - With nobody there to start it: keep the timers and go on, and save after every step.
+- **The staging session has no size limit.** Over 400,000 tokens (`get_usage`, `context`), save `state.md` after every step and go on: the app compacts it. Ask for no fresh session on that ground.
+- **A fresh staging session** only when the user wants one, or the same correction was needed twice: cancel this session's timers, and give them the opening message again, with "staging session <n+1>" at its end, and the model, effort and permission mode to open it on. That one takes over, by `mode-stage.md`. From then on this session starts, sends and logs nothing for the run; it passes each part's message on to the new one, or to the user while the new one's id is unknown.
 
 ## 8. `close <run>`
 
