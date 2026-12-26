@@ -16,7 +16,7 @@ What each part does, in a sentence. How to install it is in the [README](../READ
 
 - **`session-handoff`:** closing a session files whatever exists only in the chat and writes the one next step; opening the next one reads that page and the one file it names.
   - **`HANDOFF.md`:** what is next and where that work stands, never a log of what was done.
-  - **`agenda.md`:** every open thread, one line each, ranked by you.
+  - **`agenda.md`:** every open thread, one line each: what you can do or decide now, ranked by you, and what waits for a moment.
   - **`homeless.md`:** what was learned and has no file yet, with a count of how often it was carried over.
   - **Check mode:** says whether to carry on or start fresh, from a real reading of how full the session is.
 - **`next-session-prompt`:** writes the message that opens the next session, from the handoff or from an agenda line that you want to start now.
@@ -37,7 +37,7 @@ One piece of work, usually in three sessions, so that no draft is reviewed by th
   - **Three kinds:** a question run tests or researches and changes nothing live; a queue run works through jobs you have approved, one at a time; a build run makes changes on separate branches.
   - **Child sessions:** each gets only the brief for its own part, may use subagents, and leaves its results in a file.
   - **Checking:** a child's report isn't proof; the staging session checks it against the files before you see it as done.
-  - **Your page:** `brief.md` always shows what matters most and what waits on you.
+  - **Your page:** the run board, a private web page with a tab for each topic; its first tab, the Decision Board, shows what waits on you.
   - **Limits:** it slows down at 60% of the five-hour limit, starts nothing new from 80%, and goes on after the reset; the plan can set other lines, and one for the week.
   - **Interruptions:** a log holds every session, timer and next step, so a stop, a full window or a new staging session loses nothing that was logged.
   - **Cleaning up:** a child session is archived once its work is checked and nothing waits on it.

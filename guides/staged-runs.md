@@ -64,8 +64,8 @@ The same three layers can work through a list of jobs the user has already appro
 | Working at once | Two sub sessions | One, so that a fault is easy to trace |
 | The project's files | Read-only until the run ends | Changed by each job, within its card's list of files |
 | Checking a finished part | In full, always ([S8](#s8-a-report-is-not-proof)) | Three quick checks for every job: the commit exists, it holds only the card's files, the log entry is closed. In full when the user will rule on the result or a later job rests on it |
-| A part fails its check, or waits for a ruling | It goes in the brief, and what rests on it waits | It is marked so in the log, and the staging session doesn't repair it. Nothing that rests on it starts; the next job that doesn't rest on it does |
-| A job that needs a ruling | Goes on the page, and the part may wait | Is logged and left, and the next one that doesn't rest on it starts |
+| A part fails its check, or waits for a ruling | It goes on the user's page, and what rests on it waits | It is marked so in the log, and the staging session doesn't repair it. Nothing that rests on it starts; the next job that doesn't rest on it does |
+| A job that needs a ruling | Goes on the page, and the part may wait | Goes on the page and is left, and the next one that doesn't rest on it starts |
 | What tested subagents may see ([S7](#s7-keep-the-test-clean)) | Matters throughout | Matters only for a job that is itself a test |
 
 **Seen here (Teaching):** two jobs ran in about ten minutes with nothing typed after the opening message. The staging session grew by about 9,000 and 13,000 tokens. The second job needed little from the first, so handing work across is barely tested.
@@ -174,7 +174,7 @@ The message that starts a session is then short: which sections to read, and the
 
 **Typical use:**
 
-- Each sub session writes only its own subfolder. The staging session alone writes the plan, the log, the brief and the project's handoff files.
+- Each sub session writes only its own subfolder. The staging session alone writes the plan, the log, the user's page (but for each part's own tab) and the project's handoff files.
 - **The thing under test is read-only for the whole run.** A change worth making is written up as a draft and installed afterwards. Otherwise later parts test something different from earlier ones.
 - Note one base version (a commit) at the start. Every test copy is built from it, in scratch space, outside the project.
 - **Leave this run's own folder out of every test copy,** with any handoff, task or notes file that mentions it. They say what is being tested. Compare the copy with a fresh one after each batch.
@@ -312,7 +312,8 @@ The message that starts a session is then short: which sections to read, and the
 
 **Typical use:**
 
-- One page, `brief.md`, always current, adapted from the guide's ([A12](trials.md#a12-a-brief-that-is-always-current)). Move a ruling to its own section once it is made, so that "waiting on you" holds only what waits.
+- One page, the run board, always current: a private web page with a tab for each topic. The first tab, the Decision Board, opens with what waits on the user, and also says where the run stands and what was not checked; a ruling moves to Settled once it is made, and a corrected answer gets an entry in Changes. Each part writes its own tab as a text file, and a script joins them. A queue of small jobs needs two tabs, the Decision Board and Settled, with the results by job in the second.
+- **Write a tab as a reference,** in sentences, with each subtopic whole in its own section and how sure it is. **Seen here, in one run (Tools, 2026-12-24):** the user turned down rows of short highlights. The board took over from the single page used before, `brief.md`, which went stale beside it.
 - Each decision has the facts, the real options with what each costs, the recommended one first, and why.
 - **Put first what holds up a session,** and say what can wait.
 - **Answers, notes and rulings can be given in the staging session.** Record the user's words exactly, with your reading beside them, and send both to the session that needs them. If an answer could be read two ways, say which way you took it.

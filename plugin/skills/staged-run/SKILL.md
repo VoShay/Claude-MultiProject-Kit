@@ -23,7 +23,7 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 
 - The user rules on the plan before anything starts, and on what comes out. Never pass on an approval they didn't give. One that a sub session must have is given in that session: send the user its link.
 - Start sub sessions only in a turn the user typed. After a refusal, tell the user its words and try no other way round; try the same start again only in a turn where the user asks for it.
-- **The staging session does no part's work.** What the user adds, to the run or beside it, gets a session of its own, started in that same turn: only a turn they typed can start one. Answer here what `state.md`, `brief.md` or one more file answers.
+- **The staging session does no part's work.** What the user adds, to the run or beside it, gets a session of its own, started in that same turn: only a turn they typed can start one. Answer here what `state.md`, the board or one more file answers.
 - When you start a timer, background command or subagent, write its id and purpose in `state.md` in the same turn.
 - Over 200,000 tokens, before ending a turn to wait (for a timer, a run, a subagent or the user), bring `state.md` up to date and commit: the app may compact a session idle for about an hour.
 - **After a compaction,** before anything else, read `state.md`, this skill, the `mode-` page `state.md` names, the project's notes for this skill, and the plan's rulings. Search `log.md`, never read it whole. The summary is a lead, not a source: a number, quote, verdict or approval counts only if a file holds it. A check cut in the middle starts again. Look up each id in `state.md` before you start one like it: the app's own list can come back empty.
@@ -41,7 +41,7 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 | `state.md` | One screen, written over at each change: sessions, ids of what runs, what waits and for whom, what was promised, what comes next | Staging session |
 | `log.md` | Usage, events, what was checked. Added to, a few lines an event | Staging session |
 | `checks/<part>.md` | What the checker opened, counted and found | The checker (section 5) |
-| `brief.md` | The page the user reads | Staging session |
+| `board/` | The page the user reads (section 6): a text file for each tab, `board.txt`, and `index.html` built from them | Staging session; a topic's tab, the part that works on it, if one does |
 | `<part>/results.md` | One part's record, and "Where it stands" | That sub session |
 
 ## 1. Which kind of run
@@ -51,8 +51,8 @@ The **staging session** paces, checks, and brings rulings to the user. Each **su
 | For | Several separate questions: a test, an audit, an error read | Jobs the user has already ruled on | Changes to try, or parts of one change |
 | Live files | Read-only. A fix is written up as a draft, and installed in an ordinary session or a queue run | Each job changes only the files its card names | Each part changes its own files, on its own branch, in its own worktree. No two parts own the same file |
 | At work at once | Two | One, so that a fault is easy to trace | Two, or as many as the plan says |
-| Comes together | On `brief.md` | Job by job | The staging session merges, on the user's yes |
-| Needs a ruling | Goes on `brief.md`; the part may wait | Logged and left; the next job that doesn't rest on it starts | Goes on `brief.md`; the part takes its next trial |
+| Comes together | On the board | Job by job | The staging session merges, on the user's yes |
+| Needs a ruling | Goes on the Decision Board; the part may wait | Goes on the Decision Board and is left; the next job that doesn't rest on it starts | Goes on the Decision Board; the part takes its next trial |
 
 A session costs tens of thousands of tokens before any work: put small jobs together. Split one that would pass the size limit.
 
@@ -74,7 +74,7 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
 
 - **Each wake reads this whole window again.** Nothing to decide: one line, no file opened.
 - **One timer an hour** while a part is at work. On it, or when the user asks how it stands, read the new commits (`git log --all` when parts have branches) and each working part's "Where it stands", and nothing else.
-- **A working part unchanged since the last look,** with no wait named that explains it: read it with `get_session` and message it. No answer by the next look: log it as stopped, message it to start nothing more, put it first on `brief.md`, and tell the user. In a queue run the next job that doesn't rest on it then starts; tell the user that it runs out of order.
+- **A working part unchanged since the last look,** with no wait named that explains it: read it with `get_session` and message it. No answer by the next look: log it as stopped, message it to start nothing more, put it first on the Decision Board, and tell the user. In a queue run the next job that doesn't rest on it then starts; tell the user that it runs out of order.
 - **A part is finished** when its results end with a committed line `Closed: <part>, done`. The app's note that it ended a turn isn't that: it may be waiting for subagents. Check it by section 5.
 - **Send the next go** with `SendMessage` to the `local_` id, in the plan's order and pace.
   - A part that opened by asking the user something starts no subagent until told to begin: send its go once it says that the user has answered and the pace allows.
@@ -86,9 +86,9 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
 - **Any start on a later wake** (a replacement; a part or job the user adds; a refused start tried again; a part never started, once you have named it to the user and they ask for it): open `mode-stage.md` first, and do its steps 3 to 5 for that session alone: settings, read-back, log, detach. Its part on a takeover isn't meant. Until all three steps are done, `state.md` keeps the line "starting <part>: steps 3 to 5 of `mode-stage.md`".
 - **A part needs a change in a file that another part owns** (a build run): have the owner make it, and tell the part that asked when it is committed.
 - **A follow-up to a finished job** goes back to the session that did it: it knows its files.
-- **The user answers here:** write their exact words and your reading of them in `log.md`, and send both to the session that needs them; in a question run, by its `inputs-<part>.md`. An answer that changes the plan (a limit, the pace, a part) goes into `plan.md` first, dated, beside the line it changes. A new part needs its question, its bar, its number of runs, what it waits for and what it leaves; a new job, a card. Before it is started, write its section or card in `session-briefs.md`, and commit.
+- **The user answers here:** write their exact words and your reading of them in `log.md`, and send both to the session that needs them; in a question run, by its `inputs-<part>.md` and a message that only names that file. An answer that changes the plan (a limit, the pace, a part) goes into `plan.md` first, dated, beside the line it changes. A new part needs its question, its bar, its number of runs, what it waits for and what it leaves; a new job, a card. Before it is started, write its section or card in `session-briefs.md`, and commit.
 - **The plan names a heartbeat file or a shared board:** write the time to the first on every wake; read the second on your own timers.
-- Keep `state.md` and `brief.md` right, and add to `log.md`, at every wake that changes something. Commit them.
+- Keep `state.md` and the board right, and add to `log.md`, at every wake that changes something. If a tab changed, put the board online (section 6). Then commit them.
 
 ## 5. Checking a finished part
 
@@ -114,7 +114,14 @@ A session can't start one above its own effort, and in a mode that asks, a sessi
 
 ## 6. What the user reads and rules
 
-- `brief.md` is right at any moment. In order: what matters most; what waits on the user, with whatever holds up a session first; what is ruled; results by part; what was not checked.
+- **The board** is right at any moment. It is a private claude.ai page that only the user can open, with a tab for each topic; `templates.md` has the tabs and how they are written. A ruling moves to Settled, and a correction gets its entry in Changes, in the pass they come. If a ruling rested on what was corrected, say so there; where that could change the choice, ask again under a new number.
+- **One writer a tab.** Send a part each ruling that its tab still shows as open, and each correction. Once the part is closed or has stopped, its tab is yours, and the copy in `board/` counts: correct it by the verdict of section 5, or say under "Currently working on" that the part stopped and what is missing. A second part on the same topic takes the tab over. In a build run, copy each working part's tab into `board/` from the last commit that holds it, and no longer once the tab is yours.
+- **To put it online:** `python -X utf8 <skill>/scripts/build_board.py <run>/board`, then publish `index.html` from that folder to the run's page with the session's tool for claude.ai artifacts (`publish_files` or its like), with the live version from `state.md` as `base_version`; write the new version there. Only the staging session does this.
+  - The script stops at a fault in a working part's tab: tell the part. The old page stays online until it is mended.
+  - Refused because another version is live: read that version, take into the tabs what they lack, and publish again on it.
+  - No such tool: the board stays on this PC. Tell the user where `index.html` is, since it opens from the disk in any browser, and say so in `state.md`. Build it again when a tab changes.
+  - Blocked, or refused for another reason: send `index.html` in the chat and say so. Note in `state.md` that the page is behind, and try again when a tab next changes.
+- **A message to the user stands alone,** without the board or the app's next-step box: they may see neither.
 - Each decision has the facts, the real options with what each costs, the recommended one first, and why. Say which session is waiting, if one is, and that the answer can be given here.
 - A long list comes as a summary by kind, with examples, how sure we are, and the few that need a look.
 - In a matter of taste the user picks blind, and that part's result is held back until they have. Show them what they are judging, in the chat.

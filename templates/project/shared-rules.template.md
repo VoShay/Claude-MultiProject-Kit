@@ -6,7 +6,7 @@ Rules that hold in all your projects, so that no CLAUDE.md has to repeat them.
 - Every line costs a little attention in every session. Delete each one that wouldn't cause a mistake if it were gone. Fill every <placeholder>.
 - Only one project? Put the lines you want in its CLAUDE.md, and skip this file.
 - Comments like this one don't load.
-For whoever keeps the kit: Compared with `shared-rules.md` of 2026-12-23.
+For whoever keeps the kit: Compared with `shared-rules.md` of 2026-12-25.
 -->
 
 "The user" is the person who works here. A project's `CLAUDE.md` adds to this and names its exceptions; where the two differ, the project's file wins.
@@ -38,6 +38,8 @@ For whoever keeps the kit: Compared with `shared-rules.md` of 2026-12-23.
 - Put every open question to the user in one message, numbered. Each stands by itself: its facts, the real options with what each costs, the recommended one first, and why. <Explain technical matters in plain terms: how much the user knows of them.>
 - Never take the cheaper or smaller course silently: say what it leaves out, and let the user choose.
 - Record a decision in the turn it is made, in the user's words and dated, in the project's decisions log where there is one, else in a record beside the file it governs (`<file>-history.md`); the file itself gets the rule and its reason, not the history. Under an earlier one that it changes, add `→ changed by <date>`. A choice left to Claude is recorded as Claude's, never as the user's.
+- **Where a file, a fact or a record is kept is Claude's choice** where no file settles it: pick, and name the place in the report. Still ask when something would be deleted or merged, or when it touches an instruction file or what every session loads.
+- **More room for Claude.** When you plan a task of several steps, tell the user if a part of it suits more freedom, and ask once. It does when a program can check the result and would fail if it were wrong, a mistake can be undone, and nothing in it is a matter of taste. Say in plain words what has to come out, which check proves it, what that check would miss, and what you'd decide alone. After a yes, work inside those limits without asking, and list at the end each choice the user will notice. The rules under "Ask first" still hold.
 
 ## Subagents
 
@@ -49,7 +51,7 @@ For whoever keeps the kit: Compared with `shared-rules.md` of 2026-12-23.
 - Offer a fresh session when the window passes <400,000> tokens, after more than an hour idle, or when the same correction has been needed twice.
 - Read `HANDOFF.md` only when the user asks to continue or catch up.
 - `HANDOFF.md` stands in the project's root, about 15 lines: Goal, Progress, Worked / didn't (left out when empty), and `## Next step` with one step, a `Start with:` line (a skill or an intent) and a `File to open:` line (one path or `none`). It says what is next, never what was done.
-- Every open thread is one line on `agenda.md`, ending in an arrow to the file that holds its state. Nothing else stands in both the agenda and the handoff. Delete a line when its work is finished. The user ranks the lines; never reorder them.
+- Every open thread is one line on `agenda.md`, ending in an arrow to the file that holds its state. Nothing else stands in both the agenda and the handoff. Delete a line when its work is finished. The agenda has two parts. **"To do or decide":** the user ranks the lines; never reorder them. **"When it comes up":** what waits for an event, or can only be seen when a certain moment comes. It isn't ranked. It stands under a heading that names the moment, opens with the question, and says what ends it.
 - Before a session ends, what exists only in the conversation goes into its home file. What has no home goes in `homeless.md`, one dated line with a count of how often it was carried over; create that file only when it is needed.
 - When compacting, keep the user's decisions in their words, open questions, uncommitted paths, any run in progress with the ids of its timers, commands and subagents, the skill being followed and the next step. After a compaction, before the next step, open again the skill being followed and this job's plan, decisions and record. The summary is a lead, not a source; a check it cut in the middle starts again.
 

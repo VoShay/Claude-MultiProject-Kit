@@ -214,7 +214,7 @@ Give the reason in a few words when it isn't obvious. Plain wording is enough: A
 | File | Holds | Form |
 |---|---|---|
 | `HANDOFF.md` | The one next step and where that work stands | About 10-15 lines, rewritten whole at each close |
-| `agenda.md` | Every other open thread | One line each, ranked by the user, ending in an arrow to the file with the detail |
+| `agenda.md` | Every other open thread | One line each, ending in an arrow to the file with the detail. Two parts: what can be done or decided now, ranked by the user, and what waits for a moment |
 | `homeless.md` | Facts learned that have no file yet | Dated. Create it only when needed |
 
 Make it a rule that a new session doesn't open the handoff by itself. Start with "continue" or "catch me up" when you want it read.

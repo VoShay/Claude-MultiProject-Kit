@@ -2,6 +2,14 @@
 
 The number is the `version` in `plugin/.claude-plugin/plugin.json`.
 
+## 0.11.0
+
+- **`/core:staged-run` has a run board.** A private claude.ai page with a tab for each topic takes the place of the single page `brief.md`. The first tab, the Decision Board, opens with what waits for you; what you have ruled moves to the tab Settled. Each session writes its own tab as a text file. A script joins the tabs, and stops at a fault with the file and the line. A queue of small jobs needs two tabs. Where Claude has no tool to publish a page, it stays a file on your computer. Boards were built from three finished runs. Since then two runs, both in one project of ours, have gone from start to close with their boards online. Close a run that is still open before you update: the new pages look for a board that it doesn't have.
+- **In the desktop app's sidebar** the staging session is titled "STAGING", with its number and the run's name, and pinned. The sessions it starts are filed under "Run parts".
+- **`/core:make-plan` asks less.** The files that govern the work are a list for you to correct, no question. How the work is checked, cut into stages and recorded is Claude's pick, shown before the plan is written; order, trials and who does what come as one list to correct. Neither has been tested, and the second is on trial here until January 31, 2027.
+- **`/core:audit-instructions`** now says rightly what its quote checker reads. The checker changed in 0.10.2, which this list didn't fully say: it also reads findings written on one line, takes new wording out of the count, and prints `NOT CHECKED` when it could read no quote.
+- **The templates** have two new rules and a new form for the agenda. Where files are kept is Claude's choice when no file settles it. Claude tells you when a part of a task suits more freedom, because a program can check the result, and asks once. The agenda has two parts: what you can do or decide now, which you rank, and what waits for a moment. None of the three has been tested.
+
 ## 0.10.3
 
 - **`/core:execute-plan`:** while a checkpoint is open, the `Next step` line says that it waits for your word to go on. In a small trial (one invented item, one run) the next session waited rightly, but only because the session before it had added such words by itself. The new wording hasn't been run.
